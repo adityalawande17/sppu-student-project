@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="sppuwalestudent - Free engineering study materials, notes, question papers, and practical tutorials for SPPU students.">
+<meta name="keywords" content="SPPU, Savitribai Phule Pune University, engineering notes, question papers, practical tutorials, BE, FE">
+<title>sppuwalestudent - SPPU Engineering Study Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #0f2340;
+  --navy-mid: #1a3a5c;
+  --navy-light: #254878;
+  --gold: #c8902a;
+  --gold-light: #e8b04a;
+  --gold-pale: #fdf3e0;
+  --off-white: #f7f5f0;
+  --text: #1a1a1a;
+  --text-muted: #5a5a5a;
+  --text-light: #888;
+  --border: #e0dbd0;
+  --white: #ffffff;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 2px 12px rgba(15,35,64,0.08);
+  --shadow-lg: 0 8px 32px rgba(15,35,64,0.14);
+  --surface: #ffffff;
+  --surface2: #f7f5f0;
+  --surface3: #fafaf8;
+}
+
+[data-theme="dark"] {
+  --navy: #a8c4e8;
+  --navy-mid: #8ab2d8;
+  --navy-light: #6a9bc8;
+  --gold: #e8b04a;
+  --gold-light: #f0c870;
+  --gold-pale: #2a2010;
+  --off-white: #111318;
+  --text: #e8e4dc;
+  --text-muted: #9a9690;
+  --text-light: #6a6660;
+  --border: #2a2820;
+  --white: #1a1c22;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+  --surface: #1a1c22;
+  --surface2: #111318;
+  --surface3: #141618;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* ========== HEADER ========== */
+header {
+  background: #0f2340;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid #c8902a;
+  transition: background 0.25s;
+}
+
+[data-theme="dark"] header { background: #0a0f1a; border-bottom-color: #e8b04a; }
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  font-family: 'DM Serif Display', serif;
+  color: #ffffff;
+  font-size: 20px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logo span { color: #e8b04a; }
+
+.logo-badge {
+  background: #c8902a;
+  color: #0f2340;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* SEARCH IN HEADER */
+.header-search-wrap {
+  flex: 1;
+  max-width: 380px;
+  position: relative;
+}
+
+.header-search-input {
+  width: 100%;
+  padding: 9px 16px 9px 38px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  outline: none;
+  transition: all 0.18s;
+}
+
+.header-search-input::placeholder { color: rgba(255,255,255,0.4); }
+.header-search-input:focus { border-color: #e8b04a; background: rgba(255,255,255,0.12); }
+
+.header-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.4);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.search-results-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-results-dropdown.open { display: block; }
+
+.search-result-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--surface2); }
+
+.search-result-code {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  background: var(--gold-pale);
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-result-name { font-size: 14px; color: var(--text); font-weight: 500; }
+.search-result-meta { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+.search-no-results {
+  padding: 20px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.18s;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  white-space: nowrap;
+}
+
+.nav-link:hover { color: #ffffff; background: rgba(255,255,255,0.1); }
+.nav-link.active { color: #e8b04a; background: rgba(200,144,42,0.15); }
+
+/* DARK MODE TOGGLE */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover { background: rgba(255,255,255,0.15); color: #ffffff; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px;
+}
+
+.hamburger span { width: 22px; height: 2px; background: #ffffff; border-radius: 2px; display: block; }
+
+.mobile-nav {
+  display: none;
+  background: #0a1828;
+  padding: 12px 24px 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.mobile-nav.open { display: block; }
+.mobile-nav .nav-link { display: block; padding: 10px 14px; width: 100%; text-align: left; }
+
+/* ========== MAIN ========== */
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* ========== HERO ========== */
+.hero {
+  padding: 56px 0 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+
+.btn-primary:hover { opacity: 0.85; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.btn-secondary:hover { background: var(--navy); color: var(--white); }
+
+.hero-visual {
+  background: #0f2340;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+[data-theme="dark"] .hero-visual { background: #0a0f1a; border: 1px solid var(--border); }
+
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  color: #e8b04a;
+  display: block;
+}
+
+.stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+/* ========== SECTION HEADER ========== */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--navy);
+}
+
+.section-sub { font-size: 13px; color: var(--text-light); }
+
+/* ========== TRENDING SECTION ========== */
+.trending-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.trending-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.trending-card:hover { border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-2px); }
+
+.trending-rank {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  color: var(--border);
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.trending-type {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.type-notes { background: #e8edf8; color: #1a3a7a; }
+.type-pyq { background: #fdf0e0; color: #8a5a10; }
+.type-practical { background: #e8f4e8; color: #2a7a2a; }
+
+[data-theme="dark"] .type-notes { background: #1a2040; color: #8ab0f0; }
+[data-theme="dark"] .type-pyq { background: #2a2010; color: #e0a040; }
+[data-theme="dark"] .type-practical { background: #102010; color: #60b060; }
+
+.trending-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 4px;
+  padding-right: 28px;
+  line-height: 1.4;
+}
+
+.trending-meta { font-size: 12px; color: var(--text-muted); }
+
+.trending-downloads {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.trending-dl-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.trending-dl-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* ========== YEAR CARDS ========== */
+.year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.year-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.year-card:hover { border-color: var(--gold); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+
+.year-card.special {
+  border-color: var(--gold);
+  background: var(--gold-pale);
+}
+
+.year-card-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--navy);
+}
+
+.year-card.special .year-card-accent { background: var(--gold); }
+
+.year-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.year-card-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.year-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* SYLLABUS PILL on year card */
+.year-syllabus-btn {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.year-syllabus-btn:hover { background: var(--gold); color: var(--white); }
+
+/* ========== BRANCH GRID ========== */
+.branch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.branch-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.branch-card:hover { border-color: var(--navy); box-shadow: var(--shadow); transform: translateX(4px); }
+
+.branch-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #e8b04a;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'DM Serif Display', serif;
+}
+
+.branch-name { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+.branch-short { font-size: 12px; color: var(--text-muted); }
+
+/* ========== CONTRIBUTE BANNER ========== */
+.contribute-banner {
+  background: linear-gradient(135deg, #0f2340 0%, #1a3a5c 100%);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 32px 0;
+}
+
+[data-theme="dark"] .contribute-banner { background: linear-gradient(135deg, #0a0f1a 0%, #101828 100%); border: 1px solid var(--border); }
+
+.contribute-banner h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.contribute-banner p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.6; }
+
+.contribute-btn {
+  background: var(--gold);
+  color: #0f2340;
+  border: none;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity 0.15s;
+}
+
+.contribute-btn:hover { opacity: 0.88; }
+
+/* ========== PAGE BREADCRUMB ========== */
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.breadcrumb-link {
+  color: var(--gold);
+  cursor: pointer;
+  text-decoration: none;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 0;
+}
+
+.breadcrumb-link:hover { text-decoration: underline; }
+.breadcrumb-sep { color: var(--text-light); }
+
+/* ========== SUBJECT HEADER ========== */
+.subject-header {
+  padding: 22px 0 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.subject-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.subject-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+/* ========== FIRST YEAR ========== */
+.fy-banner {
+  background: #0f2340;
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  margin: 28px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+[data-theme="dark"] .fy-banner { background: #0a0f1a; border: 1px solid var(--border); }
+
+.fy-banner h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.fy-banner p { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.6; }
+
+.fy-badge {
+  background: var(--gold);
+  color: #0f2340;
+  padding: 8px 18px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* YEAR SYLLABUS DOWNLOAD STRIP */
+.year-syllabus-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.year-syllabus-strip-info { font-size: 14px; color: var(--text); font-weight: 500; }
+.year-syllabus-strip-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.syllabus-dl-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  background: var(--gold-pale);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.syllabus-dl-btn:hover { background: var(--gold); color: var(--white); }
+
+/* ========== SEMESTER TABS ========== */
+.semester-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+
+.sem-tab {
+  padding: 9px 20px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sem-tab:hover { border-color: var(--navy); color: var(--navy); }
+.sem-tab.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+[data-theme="dark"] .sem-tab.active { background: #a8c4e8; color: #0a0f1a; border-color: #a8c4e8; }
+
+.sem-content { display: none; }
+.sem-content.active { display: block; }
+
+/* ========== SUBJECT LIST ========== */
+.subject-list { display: grid; gap: 8px; margin-bottom: 16px; }
+
+.subject-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.subject-item:hover { border-color: var(--gold); box-shadow: var(--shadow); padding-left: 24px; }
+
+.subject-item-info { display: flex; align-items: center; gap: 14px; }
+
+.subject-code {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-pale);
+  padding: 4px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.subject-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+.subject-credits { font-size: 12px; color: var(--text-muted); }
+
+.subject-arrow {
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid var(--text-light);
+  border-top: 2px solid var(--text-light);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ========== MATERIAL SECTIONS ========== */
+.material-grid { display: grid; gap: 22px; margin-bottom: 48px; }
+
+.material-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.material-section-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface3);
+}
+
+.material-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.badge-practical { background: #e8f4e8; color: #2a7a2a; }
+.badge-notes { background: #e8edf8; color: #1a3a7a; }
+.badge-pyq { background: #fdf0e0; color: #8a5a10; }
+
+[data-theme="dark"] .badge-practical { background: #102010; color: #60c060; }
+[data-theme="dark"] .badge-notes { background: #0e1830; color: #7090e0; }
+[data-theme="dark"] .badge-pyq { background: #2a1a08; color: #d0901a; }
+
+.material-section-body { padding: 18px 22px; }
+
+/* ========== UNIT ACCORDION ========== */
+.unit-accordion { display: grid; gap: 8px; }
+
+.unit-item { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+
+.unit-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--surface2);
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--navy);
+  transition: background 0.15s;
+  text-align: left;
+  gap: 12px;
+}
+
+.unit-trigger:hover { background: var(--border); }
+
+.unit-trigger.open { background: var(--navy); color: var(--white); }
+[data-theme="dark"] .unit-trigger.open { background: #a8c4e8; color: #0a0f1a; }
+
+.unit-chevron {
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+
+.unit-trigger.open .unit-chevron { transform: rotate(-135deg); margin-top: 4px; }
+
+.unit-content { display: none; padding: 14px 16px; background: var(--surface); border-top: 1px solid var(--border); }
+.unit-content.open { display: block; }
+
+/* ========== FILE LIST ========== */
+.file-list { display: grid; gap: 8px; }
+
+.file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  transition: all 0.15s;
+  gap: 12px;
+}
+
+.file-item:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+.file-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+
+.file-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+
+.file-icon.pdf { background: #ffe8e8; color: #c0392b; }
+.file-icon.ppt { background: #ffe8d8; color: #c0601b; }
+.file-icon.doc { background: #e8eeff; color: #2851c0; }
+.file-icon.vid { background: #e8f8e8; color: #1a8a1a; }
+
+.file-name { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-size { font-size: 11px; color: var(--text-light); margin-top: 1px; }
+
+.file-download {
+  padding: 6px 14px;
+  border: 1px solid var(--navy);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.file-download:hover { background: var(--navy); color: var(--white); }
+
+/* ========== PYQ ========== */
+.pyq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+
+.pyq-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--surface2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.15s;
+}
+
+.pyq-card:hover { border-color: var(--gold); background: var(--gold-pale); }
+
+.pyq-year {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+}
+
+.pyq-detail { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+.pyq-btn {
+  margin-top: auto;
+  padding: 8px 0;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+
+.pyq-btn:hover { opacity: 0.82; }
+
+/* ========== PRACTICALS ========== */
+.practical-list { display: grid; gap: 8px; }
+
+.practical-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.practical-item:hover { border-color: var(--navy); background: var(--surface); }
+
+.practical-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #e8b04a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .practical-num { background: #a8c4e8; color: #0a0f1a; }
+
+.practical-title { font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 1px; }
+.practical-desc { font-size: 12px; color: var(--text-muted); }
+
+.practical-arrow {
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid var(--text-light);
+  border-top: 2px solid var(--text-light);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ========== INFO STRIP ========== */
+.info-strip {
+  background: #eef4ff;
+  border: 1px solid #c0d0f0;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #1a3a7a;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+[data-theme="dark"] .info-strip { background: #0e1830; border-color: #1a2a50; color: #8ab0e8; }
+
+/* ========== AD SLOT ========== */
+.ad-slot {
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-light);
+  margin: 22px 0;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-label {
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+/* ========== BRANCHES PAGE ========== */
+.branch-year-selector {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+/* ========== ABOUT PAGE ========== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+}
+
+.about-card h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.about-card p { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+
+/* ========== SEARCH PAGE ========== */
+.search-page-header {
+  padding: 32px 0 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.search-page-header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.search-all-results { display: grid; gap: 8px; }
+
+.search-all-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search-all-item:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+
+.search-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-light);
+  padding: 16px 0 8px;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background: #0a1020;
+  color: rgba(255,255,255,0.6);
+  padding: 40px 24px 24px;
+  margin-top: auto;
+}
+
+[data-theme="dark"] footer { background: #06080e; }
+
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+.footer-brand p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-top: 10px; }
+
+.footer-col h4 {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+.footer-col ul { list-style: none; display: grid; gap: 8px; }
+
+.footer-col ul li a, .footer-col ul li button {
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0;
+  transition: color 0.15s;
+  text-align: left;
+}
+
+.footer-col ul li a:hover, .footer-col ul li button:hover { color: #e8b04a; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-disclaimer {
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  margin-top: 12px;
+  line-height: 1.5;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 12px;
+}
+
+/* ========== MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 32px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(16px);
+  transition: transform 0.2s;
+}
+
+.modal-overlay.open .modal-box { transform: translateY(0); }
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: var(--navy);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.modal-close:hover { background: var(--surface2); color: var(--text); }
+
+.modal-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; }
+
+.modal-form-group { margin-bottom: 16px; }
+.modal-label { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; display: block; }
+
+.modal-input, .modal-select, .modal-textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--surface2);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.modal-input:focus, .modal-select:focus, .modal-textarea:focus { border-color: var(--navy); }
+.modal-textarea { resize: vertical; min-height: 90px; }
+
+.modal-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 6px;
+}
+
+.modal-submit:hover { opacity: 0.85; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; }
+  .hero-title { font-size: 32px; }
+  .year-grid { grid-template-columns: repeat(2, 1fr); }
+  .branch-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trending-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-grid { grid-template-columns: 1fr; }
+  .header-search-wrap { display: none; }
+}
+
+@media (max-width: 640px) {
+  .nav-link { display: none; }
+  .hamburger { display: flex; }
+  .year-grid { grid-template-columns: 1fr 1fr; }
+  .branch-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 27px; }
+  .hero { padding: 36px 0 28px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .pyq-grid { grid-template-columns: repeat(2, 1fr); }
+  main { padding: 0 16px; }
+  .fy-banner { grid-template-columns: 1fr; padding: 24px 20px; }
+  .contribute-banner { flex-direction: column; padding: 24px 20px; }
+  .material-section-body { padding: 14px 16px; }
+  .trending-grid { grid-template-columns: 1fr; }
+  .theme-toggle { display: none; }
+}
+
+@media (max-width: 400px) {
+  .year-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('home')">
+      sppu<span>wale</span>student <span class="logo-badge">SPPU</span>
+    </div>
+
+    <div class="header-search-wrap">
+      <div class="header-search-icon">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <input class="header-search-input" id="headerSearchInput" type="text" placeholder="Search subjects, notes, papers..." autocomplete="off" oninput="onHeaderSearch(this.value)" onfocus="showDropdown()" onblur="hideDropdown()">
+      <div class="search-results-dropdown" id="searchDropdown"></div>
+    </div>
+
+    <nav>
+      <button class="nav-link" onclick="navigate('home')" data-page="home">Home</button>
+      <button class="nav-link" onclick="navigate('firstyear')" data-page="firstyear">First Year</button>
+      <button class="nav-link" onclick="navigate('branches')" data-page="branches">Branches</button>
+      <button class="nav-link" onclick="navigate('about')" data-page="about">About</button>
+    </nav>
+
+    <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle dark mode">
+      <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      </svg>
+    </button>
+
+    <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <button class="nav-link" onclick="navigate('home'); closeMobileNav()">Home</button>
+    <button class="nav-link" onclick="navigate('firstyear'); closeMobileNav()">First Year</button>
+    <button class="nav-link" onclick="navigate('branches'); closeMobileNav()">Branches</button>
+    <button class="nav-link" onclick="navigate('about'); closeMobileNav()">About</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================
+     PAGE: HOME
+============================= -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div>
+      <p class="hero-label">Savitribai Phule Pune University</p>
+      <h1 class="hero-title">Your Engineering Study Hub</h1>
+      <p class="hero-desc">Free notes, previous year question papers, and practical tutorials for every subject across all engineering branches under SPPU.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navigate('branches')">Browse by Branch</button>
+        <button class="btn-secondary" onclick="navigate('firstyear')">First Year Students</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stat-card"><span class="stat-num">200+</span><span class="stat-label">Study Materials</span></div>
+      <div class="stat-card"><span class="stat-num">6</span><span class="stat-label">Branches Covered</span></div>
+      <div class="stat-card"><span class="stat-num">100+</span><span class="stat-label">Question Papers</span></div>
+      <div class="stat-card"><span class="stat-num">Free</span><span class="stat-label">Always</span></div>
+    </div>
+  </div>
+
+  <div class="ad-slot"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+
+  <!-- TRENDING -->
+  <div class="section-header">
+    <h2 class="section-title">Trending Materials</h2>
+    <span class="section-sub">Most accessed this week</span>
+  </div>
+
+  <div class="trending-grid">
+    <div class="trending-card" onclick="navigate('subject', {code:'TE-CS-502', name:'Computer Networks', branch:'Computer Science Engineering', sem:'Semester 5', credits:4})">
+      <div class="trending-rank">1</div>
+      <span class="trending-type type-notes">Notes</span>
+      <div class="trending-name">Computer Networks</div>
+      <div class="trending-meta">TE - Computer Science - Sem 5</div>
+      <div class="trending-downloads">
+        <span>4.2k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:100%"></div></div>
+      </div>
+    </div>
+    <div class="trending-card" onclick="navigate('subject', {code:'SE-CS-302', name:'Data Structures', branch:'Computer Science Engineering', sem:'Semester 3', credits:4})">
+      <div class="trending-rank">2</div>
+      <span class="trending-type type-pyq">PYQ</span>
+      <div class="trending-name">Data Structures</div>
+      <div class="trending-meta">SE - Computer Science - Sem 3</div>
+      <div class="trending-downloads">
+        <span>3.8k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:90%"></div></div>
+      </div>
+    </div>
+    <div class="trending-card" onclick="navigate('subject', {code:'FEC101', name:'Engineering Mathematics I', branch:'First Year', sem:'Sem 1', credits:3})">
+      <div class="trending-rank">3</div>
+      <span class="trending-type type-practical">Practical</span>
+      <div class="trending-name">Engineering Mathematics I</div>
+      <div class="trending-meta">FE - First Year - Sem 1</div>
+      <div class="trending-downloads">
+        <span>3.1k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:74%"></div></div>
+      </div>
+    </div>
+    <div class="trending-card" onclick="navigate('subject', {code:'SE-ME-302', name:'Strength of Materials', branch:'Mechanical Engineering', sem:'Semester 3', credits:4})">
+      <div class="trending-rank">4</div>
+      <span class="trending-type type-notes">Notes</span>
+      <div class="trending-name">Strength of Materials</div>
+      <div class="trending-meta">SE - Mechanical - Sem 3</div>
+      <div class="trending-downloads">
+        <span>2.9k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:69%"></div></div>
+      </div>
+    </div>
+    <div class="trending-card" onclick="navigate('subject', {code:'SE-CS-402', name:'Database Management Systems', branch:'Computer Science Engineering', sem:'Semester 4', credits:4})">
+      <div class="trending-rank">5</div>
+      <span class="trending-type type-pyq">PYQ</span>
+      <div class="trending-name">Database Management Systems</div>
+      <div class="trending-meta">SE - Computer Science - Sem 4</div>
+      <div class="trending-downloads">
+        <span>2.7k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:64%"></div></div>
+      </div>
+    </div>
+    <div class="trending-card" onclick="navigate('subject', {code:'FEC102', name:'Engineering Physics', branch:'First Year', sem:'Sem 1', credits:3})">
+      <div class="trending-rank">6</div>
+      <span class="trending-type type-practical">Practical</span>
+      <div class="trending-name">Engineering Physics</div>
+      <div class="trending-meta">FE - First Year - Sem 1</div>
+      <div class="trending-downloads">
+        <span>2.4k downloads</span>
+        <div class="trending-dl-bar"><div class="trending-dl-fill" style="width:57%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Select Your Year</h2>
+    <span class="section-sub">BE Undergraduate</span>
+  </div>
+
+  <div class="year-grid">
+    <div class="year-card special" onclick="navigate('firstyear')">
+      <div class="year-card-accent"></div>
+      <span class="year-card-tag">All Branches</span>
+      <div class="year-card-name">First Year</div>
+      <p class="year-card-desc">FE - Common syllabus</p>
+      <button class="year-syllabus-btn" onclick="event.stopPropagation(); openSyllabusModal('FE')">Syllabus PDF</button>
+    </div>
+    <div class="year-card" onclick="showYearBranch('SE')">
+      <div class="year-card-accent"></div>
+      <span class="year-card-tag">Second Year</span>
+      <div class="year-card-name">SE</div>
+      <p class="year-card-desc">Semester 3 and Semester 4</p>
+      <button class="year-syllabus-btn" onclick="event.stopPropagation(); openSyllabusModal('SE')">Syllabus PDF</button>
+    </div>
+    <div class="year-card" onclick="showYearBranch('TE')">
+      <div class="year-card-accent"></div>
+      <span class="year-card-tag">Third Year</span>
+      <div class="year-card-name">TE</div>
+      <p class="year-card-desc">Semester 5 and Semester 6</p>
+      <button class="year-syllabus-btn" onclick="event.stopPropagation(); openSyllabusModal('TE')">Syllabus PDF</button>
+    </div>
+    <div class="year-card" onclick="showYearBranch('BE')">
+      <div class="year-card-accent"></div>
+      <span class="year-card-tag">Final Year</span>
+      <div class="year-card-name">BE</div>
+      <p class="year-card-desc">Semester 7 and Semester 8</p>
+      <button class="year-syllabus-btn" onclick="event.stopPropagation(); openSyllabusModal('BE')">Syllabus PDF</button>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2 class="section-title">Browse by Branch</h2>
+    <span class="section-sub">All engineering branches</span>
+  </div>
+
+  <div class="branch-grid">
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('CS'),80)">
+      <div class="branch-icon">CS</div>
+      <div><div class="branch-name">Computer Science</div><div class="branch-short">B.E. Computer Engineering</div></div>
+    </div>
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('IT'),80)">
+      <div class="branch-icon" style="background:#254878;">IT</div>
+      <div><div class="branch-name">Information Technology</div><div class="branch-short">B.E. Information Technology</div></div>
+    </div>
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('ME'),80)">
+      <div class="branch-icon" style="background:#3a2a10;">ME</div>
+      <div><div class="branch-name">Mechanical Engineering</div><div class="branch-short">B.E. Mechanical Engineering</div></div>
+    </div>
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('CE'),80)">
+      <div class="branch-icon" style="background:#1a3a1a;">CE</div>
+      <div><div class="branch-name">Civil Engineering</div><div class="branch-short">B.E. Civil Engineering</div></div>
+    </div>
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('EE'),80)">
+      <div class="branch-icon" style="background:#2a1a3a;">EE</div>
+      <div><div class="branch-name">Electrical Engineering</div><div class="branch-short">B.E. Electrical Engineering</div></div>
+    </div>
+    <div class="branch-card" onclick="navigate('branches'); setTimeout(()=>selectBranch('ETC'),80)">
+      <div class="branch-icon" style="background:#3a1a1a;">EC</div>
+      <div><div class="branch-name">Electronics and Telecom</div><div class="branch-short">B.E. E&TC Engineering</div></div>
+    </div>
+  </div>
+
+  <!-- CONTRIBUTE BANNER -->
+  <div class="contribute-banner">
+    <div>
+      <h3>Help Your Fellow Students</h3>
+      <p>Have notes, solved papers, or practical files? Share them with the SPPU community and help thousands of students study better.</p>
+    </div>
+    <button class="contribute-btn" onclick="openContributeModal()">Contribute Materials</button>
+  </div>
+
+  <div class="ad-slot" style="margin-bottom:40px;"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+
+</div>
+
+<!-- ============================
+     PAGE: FIRST YEAR
+============================= -->
+<div class="page" id="page-firstyear">
+
+  <div class="fy-banner">
+    <div>
+      <h2>First Year Engineering</h2>
+      <p>Common syllabus for all branches - FE (First Year). All materials are updated as per the latest SPPU 2019 pattern syllabus.</p>
+    </div>
+    <div class="fy-badge">FE - 2019 Pattern</div>
+  </div>
+
+  <!-- SPPU FE Syllabus PDF Strip -->
+  <div class="year-syllabus-strip">
+    <div>
+      <div class="year-syllabus-strip-info">SPPU First Year (FE) Complete Syllabus - 2019 Pattern</div>
+      <div class="year-syllabus-strip-sub">Official syllabus PDF issued by Savitribai Phule Pune University covering all FE subjects</div>
+    </div>
+    <a href="#" class="syllabus-dl-btn" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Syllabus PDF
+    </a>
+  </div>
+
+  <div class="info-strip">
+    First Year (FE) at SPPU has a common syllabus across all engineering branches. Select a semester below to access subject-wise notes, question papers, and practicals.
+  </div>
+
+  <div class="semester-tabs">
+    <button class="sem-tab active" onclick="switchSem(this,'fesem1')">Semester 1</button>
+    <button class="sem-tab" onclick="switchSem(this,'fesem2')">Semester 2</button>
+  </div>
+
+  <div class="sem-content active" id="fesem1">
+    <div class="subject-list">
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC101',name:'Engineering Mathematics I',branch:'First Year',sem:'Sem 1',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC101</span><div><div class="subject-name">Engineering Mathematics I</div><div class="subject-credits">3 Credits - Theory</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC102',name:'Engineering Physics',branch:'First Year',sem:'Sem 1',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC102</span><div><div class="subject-name">Engineering Physics</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC103',name:'Engineering Chemistry',branch:'First Year',sem:'Sem 1',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC103</span><div><div class="subject-name">Engineering Chemistry</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC104',name:'Basic Electronics Engineering',branch:'First Year',sem:'Sem 1',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC104</span><div><div class="subject-name">Basic Electronics Engineering</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC105',name:'Basic Electrical Engineering',branch:'First Year',sem:'Sem 1',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC105</span><div><div class="subject-name">Basic Electrical Engineering</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC106',name:'Engineering Mechanics',branch:'First Year',sem:'Sem 1',credits:4})">
+        <div class="subject-item-info"><span class="subject-code">FEC106</span><div><div class="subject-name">Engineering Mechanics</div><div class="subject-credits">4 Credits - Theory</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sem-content" id="fesem2">
+    <div class="subject-list">
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC201',name:'Engineering Mathematics II',branch:'First Year',sem:'Sem 2',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC201</span><div><div class="subject-name">Engineering Mathematics II</div><div class="subject-credits">3 Credits - Theory</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC202',name:'Engineering Graphics',branch:'First Year',sem:'Sem 2',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC202</span><div><div class="subject-name">Engineering Graphics</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC203',name:'Programming and Problem Solving',branch:'First Year',sem:'Sem 2',credits:3})">
+        <div class="subject-item-info"><span class="subject-code">FEC203</span><div><div class="subject-name">Programming and Problem Solving</div><div class="subject-credits">3 Credits - Theory + Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC204',name:'Communication Skills',branch:'First Year',sem:'Sem 2',credits:2})">
+        <div class="subject-item-info"><span class="subject-code">FEC204</span><div><div class="subject-name">Communication Skills</div><div class="subject-credits">2 Credits - Theory</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+      <div class="subject-item" onclick="navigate('subject',{code:'FEC205',name:'Workshop Practice',branch:'First Year',sem:'Sem 2',credits:2})">
+        <div class="subject-item-info"><span class="subject-code">FEC205</span><div><div class="subject-name">Workshop Practice</div><div class="subject-credits">2 Credits - Practical</div></div></div>
+        <div class="subject-arrow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad-slot" style="margin:24px 0 40px;"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+</div>
+
+<!-- ============================
+     PAGE: BRANCHES
+============================= -->
+<div class="page" id="page-branches">
+
+  <div class="section-header" style="border-top:none; padding-top:28px;">
+    <h2 class="section-title">Engineering Branches</h2>
+  </div>
+
+  <div id="branch-selector">
+    <div class="branch-grid" style="margin-bottom:28px;">
+      <div class="branch-card" onclick="selectBranch('CS')"><div class="branch-icon">CS</div><div><div class="branch-name">Computer Science</div><div class="branch-short">B.E. Computer Engineering</div></div></div>
+      <div class="branch-card" onclick="selectBranch('IT')"><div class="branch-icon" style="background:#254878;">IT</div><div><div class="branch-name">Information Technology</div><div class="branch-short">B.E. Information Technology</div></div></div>
+      <div class="branch-card" onclick="selectBranch('ME')"><div class="branch-icon" style="background:#3a2a10;">ME</div><div><div class="branch-name">Mechanical Engineering</div><div class="branch-short">B.E. Mechanical Engineering</div></div></div>
+      <div class="branch-card" onclick="selectBranch('CE')"><div class="branch-icon" style="background:#1a3a1a;">CE</div><div><div class="branch-name">Civil Engineering</div><div class="branch-short">B.E. Civil Engineering</div></div></div>
+      <div class="branch-card" onclick="selectBranch('EE')"><div class="branch-icon" style="background:#2a1a3a;">EE</div><div><div class="branch-name">Electrical Engineering</div><div class="branch-short">B.E. Electrical Engineering</div></div></div>
+      <div class="branch-card" onclick="selectBranch('ETC')"><div class="branch-icon" style="background:#3a1a1a;">EC</div><div><div class="branch-name">Electronics and Telecom</div><div class="branch-short">B.E. E&TC Engineering</div></div></div>
+    </div>
+  </div>
+
+  <div id="branch-subjects" style="display:none;">
+    <div class="page-breadcrumb">
+      <button class="breadcrumb-link" onclick="resetBranchView()">Branches</button>
+      <span class="breadcrumb-sep">›</span>
+      <span id="branch-crumb-name"></span>
+    </div>
+
+    <div class="subject-header">
+      <h1 id="branch-subject-title"></h1>
+      <div class="subject-meta">
+        <span><span class="meta-dot"></span>2019 Pattern</span>
+        <span><span class="meta-dot"></span>SPPU</span>
+      </div>
+    </div>
+
+    <!-- Syllabus strip for the branch -->
+    <div class="year-syllabus-strip" id="branch-syllabus-strip">
+      <div>
+        <div class="year-syllabus-strip-info" id="branch-syllabus-label"></div>
+        <div class="year-syllabus-strip-sub">Official SPPU syllabus PDF for this branch - 2019 pattern</div>
+      </div>
+      <a href="#" class="syllabus-dl-btn" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Syllabus PDF
+      </a>
+    </div>
+
+    <div class="semester-tabs" id="branch-year-tabs"></div>
+    <div id="branch-year-contents"></div>
+
+    <div class="ad-slot" style="margin-bottom:40px;"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+  </div>
+</div>
+
+<!-- ============================
+     PAGE: SUBJECT DETAIL
+============================= -->
+<div class="page" id="page-subject">
+  <div class="page-breadcrumb" id="subject-breadcrumb"></div>
+
+  <div class="subject-header">
+    <h1 id="subject-title"></h1>
+    <div class="subject-meta">
+      <span><span class="meta-dot"></span><span id="subject-branch"></span></span>
+      <span><span class="meta-dot"></span><span id="subject-sem"></span></span>
+      <span><span class="meta-dot"></span><span id="subject-credits"></span> Credits</span>
+      <span><span class="meta-dot"></span>SPPU 2019 Pattern</span>
+    </div>
+  </div>
+
+  <div class="ad-slot"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+
+  <div class="material-grid">
+
+    <div class="material-section">
+      <div class="material-section-header">
+        <div class="material-section-title">Practical Material <span class="section-badge badge-practical">Lab</span></div>
+        <span style="font-size:13px;color:var(--text-muted);">Step-by-step guides</span>
+      </div>
+      <div class="material-section-body">
+        <div class="practical-list">
+          <div class="practical-item"><div class="practical-num">1</div><div><div class="practical-title">Practical 1: Introduction and Setup</div><div class="practical-desc">Setting up the environment and understanding basics</div></div><div class="practical-arrow"></div></div>
+          <div class="practical-item"><div class="practical-num">2</div><div><div class="practical-title">Practical 2: Core Concepts Implementation</div><div class="practical-desc">Hands-on experiment with theoretical concepts</div></div><div class="practical-arrow"></div></div>
+          <div class="practical-item"><div class="practical-num">3</div><div><div class="practical-title">Practical 3: Advanced Applications</div><div class="practical-desc">Real-world application of subject knowledge</div></div><div class="practical-arrow"></div></div>
+          <div class="practical-item"><div class="practical-num">4</div><div><div class="practical-title">Practical 4: Analysis and Verification</div><div class="practical-desc">Verification and result analysis techniques</div></div><div class="practical-arrow"></div></div>
+          <div class="practical-item"><div class="practical-num">5</div><div><div class="practical-title">Practical 5: Mini Project</div><div class="practical-desc">Term-end practical assessment project</div></div><div class="practical-arrow"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="material-section">
+      <div class="material-section-header">
+        <div class="material-section-title">Unit Notes <span class="section-badge badge-notes">Notes</span></div>
+        <span style="font-size:13px;color:var(--text-muted);">Unit 1 to Unit 6</span>
+      </div>
+      <div class="material-section-body">
+        <div class="unit-accordion">
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 1 - Fundamentals and Introduction</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 1 Complete Notes</div><div class="file-size">3.2 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+                <div class="file-item"><div class="file-info"><div class="file-icon ppt">PPT</div><div><div class="file-name">Unit 1 Lecture Slides</div><div class="file-size">5.1 MB - PPT</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 2 - Core Principles</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 2 Complete Notes</div><div class="file-size">2.8 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 3 - Intermediate Concepts</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 3 Notes - Part A</div><div class="file-size">1.9 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+                <div class="file-item"><div class="file-info"><div class="file-icon doc">DOC</div><div><div class="file-name">Unit 3 Notes - Part B</div><div class="file-size">1.1 MB - DOC</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 4 - Advanced Topics</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 4 Complete Notes</div><div class="file-size">4.0 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 5 - Applications and Case Studies</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 5 Notes</div><div class="file-size">2.5 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+                <div class="file-item"><div class="file-info"><div class="file-icon ppt">PPT</div><div><div class="file-name">Unit 5 Slides</div><div class="file-size">3.2 MB - PPT</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="unit-item">
+            <button class="unit-trigger" onclick="toggleUnit(this)"><span>Unit 6 - Review and Important Questions</span><div class="unit-chevron"></div></button>
+            <div class="unit-content">
+              <div class="file-list">
+                <div class="file-item"><div class="file-info"><div class="file-icon pdf">PDF</div><div><div class="file-name">Unit 6 Notes and Summary</div><div class="file-size">1.8 MB - PDF</div></div></div><a href="#" class="file-download">Download</a></div>
+                <div class="file-item"><div class="file-info"><div class="file-icon doc">DOC</div><div><div class="file-name">Important Questions - All Units</div><div class="file-size">0.8 MB - DOC</div></div></div><a href="#" class="file-download">Download</a></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="material-section">
+      <div class="material-section-header">
+        <div class="material-section-title">Previous Year Question Papers <span class="section-badge badge-pyq">PYQ</span></div>
+        <span style="font-size:13px;color:var(--text-muted);">University exam papers</span>
+      </div>
+      <div class="material-section-body">
+        <div class="info-strip">These are official SPPU end-semester examination question papers. Practicing these helps understand the exam pattern and important topics.</div>
+        <div class="pyq-grid">
+          <div class="pyq-card"><div class="pyq-year">2024</div><div class="pyq-detail">End Semester<br>Nov / Dec 2024</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2024</div><div class="pyq-detail">End Semester<br>April / May 2024</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2023</div><div class="pyq-detail">End Semester<br>Nov / Dec 2023</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2023</div><div class="pyq-detail">End Semester<br>April / May 2023</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2022</div><div class="pyq-detail">End Semester<br>Nov / Dec 2022</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2022</div><div class="pyq-detail">End Semester<br>April / May 2022</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2021</div><div class="pyq-detail">End Semester<br>Nov / Dec 2021</div><a href="#" class="pyq-btn">Download</a></div>
+          <div class="pyq-card"><div class="pyq-year">2020</div><div class="pyq-detail">End Semester<br>Nov / Dec 2020</div><a href="#" class="pyq-btn">Download</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="ad-slot" style="margin-bottom:40px;"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+</div>
+
+<!-- ============================
+     PAGE: ABOUT
+============================= -->
+<div class="page" id="page-about">
+  <div class="subject-header" style="padding-top:28px;">
+    <h1 style="font-family:'DM Serif Display',serif;font-size:32px;color:var(--navy);margin-bottom:6px;">About sppuwalestudent</h1>
+    <p style="color:var(--text-muted);font-size:14px;">Your free resource hub for SPPU engineering students</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card"><h3>Our Mission</h3><p>sppuwalestudent was created to provide every SPPU engineering student with easy access to quality study materials without any cost. We believe academic resources should be freely available to all students regardless of their background.</p></div>
+    <div class="about-card"><h3>What We Offer</h3><p>Subject-wise notes organized by units, step-by-step practical tutorials, and previous year question papers for all SPPU engineering branches including FE, SE, TE, and BE levels along with official SPPU syllabus PDFs for each year.</p></div>
+    <div class="about-card"><h3>Disclaimer</h3><p>All materials shared on this website are for educational purposes only. We do not claim ownership of any university materials. Students are encouraged to refer to official SPPU resources for the most accurate and up-to-date information.</p></div>
+    <div class="about-card"><h3>Contribute</h3><p>If you have notes, solved papers, or practical files you would like to share, we welcome your contribution. Together we can make this resource more comprehensive for the entire SPPU community.<br><br><button class="btn-primary" style="font-size:14px;padding:9px 18px;" onclick="openContributeModal()">Contribute Now</button></p></div>
+  </div>
+
+  <div class="ad-slot" style="margin-bottom:40px;"><div><p class="ad-label">Advertisement</p><p>Google AdSense</p></div></div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" onclick="navigate('home')" style="cursor:pointer;">sppu<span>wale</span>student</div>
+        <p>Free study materials for SPPU engineering students. Notes, question papers, and practical tutorials for all branches and years.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <ul>
+          <li><button onclick="navigate('firstyear')">First Year</button></li>
+          <li><button onclick="navigate('branches')">Second Year</button></li>
+          <li><button onclick="navigate('branches')">Third Year</button></li>
+          <li><button onclick="navigate('branches')">Final Year</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Branches</h4>
+        <ul>
+          <li><button onclick="navigate('branches');setTimeout(()=>selectBranch('CS'),80)">Computer Science</button></li>
+          <li><button onclick="navigate('branches');setTimeout(()=>selectBranch('IT'),80)">Information Technology</button></li>
+          <li><button onclick="navigate('branches');setTimeout(()=>selectBranch('ME'),80)">Mechanical</button></li>
+          <li><button onclick="navigate('branches');setTimeout(()=>selectBranch('CE'),80)">Civil</button></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><button onclick="navigate('about')">About Us</button></li>
+          <li><button onclick="openContributeModal()">Contribute</button></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-disclaimer">All content is for educational purposes only. sppuwalestudent is not affiliated with or endorsed by Savitribai Phule Pune University. All trademarks and university materials belong to their respective owners.</div>
+    <div class="footer-bottom">
+      <span>2025 sppuwalestudent. All rights reserved.</span>
+      <span>Made for SPPU students</span>
+    </div>
+  </div>
+</footer>
+
+<!-- CONTRIBUTE MODAL -->
+<div class="modal-overlay" id="contributeModal" onclick="closeOnOverlay(event, 'contributeModal')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Contribute Study Materials</div>
+      <button class="modal-close" onclick="closeModal('contributeModal')">x</button>
+    </div>
+    <p class="modal-desc">Share notes, solved papers, or practical files with thousands of SPPU students. Fill in the details and our team will review and upload your contribution.</p>
+    <div class="modal-form-group">
+      <label class="modal-label">Your Name</label>
+      <input class="modal-input" type="text" placeholder="Enter your name">
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Email Address</label>
+      <input class="modal-input" type="email" placeholder="your@email.com">
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Branch and Subject</label>
+      <input class="modal-input" type="text" placeholder="e.g. CS - Data Structures (SE Sem 3)">
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Type of Material</label>
+      <select class="modal-select">
+        <option value="">Select material type</option>
+        <option>Unit Notes (PDF or DOC)</option>
+        <option>Previous Year Question Paper</option>
+        <option>Practical File or Tutorial</option>
+        <option>Lecture Slides</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="modal-form-group">
+      <label class="modal-label">Google Drive Link or Message</label>
+      <textarea class="modal-textarea" placeholder="Paste a Google Drive link to your file, or describe what you want to contribute..."></textarea>
+    </div>
+    <button class="modal-submit" onclick="submitContribute()">Submit Contribution</button>
+  </div>
+</div>
+
+<!-- SYLLABUS MODAL -->
+<div class="modal-overlay" id="syllabusModal" onclick="closeOnOverlay(event, 'syllabusModal')">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="syllabusModalTitle">Syllabus PDF</div>
+      <button class="modal-close" onclick="closeModal('syllabusModal')">x</button>
+    </div>
+    <p class="modal-desc" id="syllabusModalDesc"></p>
+    <div id="syllabusModalLinks" style="display:grid;gap:10px;">
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== DATA ==========
+const branchData = {
+  CS: {
+    name: 'Computer Science Engineering', short: 'Computer Science',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [
+          {code:'SE-CS-301',name:'Discrete Mathematics',credits:3},
+          {code:'SE-CS-302',name:'Data Structures',credits:4},
+          {code:'SE-CS-303',name:'Digital Electronics and Computer Organization',credits:3},
+          {code:'SE-CS-304',name:'Computer Graphics',credits:3},
+          {code:'SE-CS-305',name:'Object Oriented Programming',credits:3},
+        ]},
+        { label: 'Semester 4', subjects: [
+          {code:'SE-CS-401',name:'Analysis of Algorithms',credits:3},
+          {code:'SE-CS-402',name:'Database Management Systems',credits:4},
+          {code:'SE-CS-403',name:'Operating Systems',credits:3},
+          {code:'SE-CS-404',name:'Software Engineering',credits:3},
+          {code:'SE-CS-405',name:'Microprocessor',credits:3},
+        ]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [
+          {code:'TE-CS-501',name:'Theory of Computation',credits:3},
+          {code:'TE-CS-502',name:'Computer Networks',credits:4},
+          {code:'TE-CS-503',name:'System Programming and OS',credits:3},
+          {code:'TE-CS-504',name:'Data Warehouse and Mining',credits:3},
+          {code:'TE-CS-505',name:'Web Technologies',credits:3},
+        ]},
+        { label: 'Semester 6', subjects: [
+          {code:'TE-CS-601',name:'Compiler Design',credits:3},
+          {code:'TE-CS-602',name:'Distributed Systems',credits:3},
+          {code:'TE-CS-603',name:'Artificial Intelligence',credits:3},
+          {code:'TE-CS-604',name:'Information Security',credits:3},
+          {code:'TE-CS-605',name:'Machine Learning',credits:3},
+        ]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [
+          {code:'BE-CS-701',name:'Big Data Analytics',credits:3},
+          {code:'BE-CS-702',name:'High Performance Computing',credits:3},
+          {code:'BE-CS-703',name:'Natural Language Processing',credits:3},
+          {code:'BE-CS-704',name:'Blockchain Technology',credits:3},
+        ]},
+        { label: 'Semester 8', subjects: [
+          {code:'BE-CS-801',name:'Deep Learning',credits:3},
+          {code:'BE-CS-802',name:'Cloud Computing',credits:3},
+          {code:'BE-CS-803',name:'Internet of Things',credits:3},
+        ]}
+      ]}
+    }
+  },
+  IT: {
+    name: 'Information Technology Engineering', short: 'Information Technology',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [
+          {code:'SE-IT-301',name:'Discrete Mathematics',credits:3},
+          {code:'SE-IT-302',name:'Data Structures and Algorithms',credits:4},
+          {code:'SE-IT-303',name:'Computer Organization',credits:3},
+          {code:'SE-IT-304',name:'Object Oriented Programming',credits:3},
+        ]},
+        { label: 'Semester 4', subjects: [
+          {code:'SE-IT-401',name:'Database Management Systems',credits:4},
+          {code:'SE-IT-402',name:'Operating Systems',credits:3},
+          {code:'SE-IT-403',name:'Software Engineering',credits:3},
+          {code:'SE-IT-404',name:'Computer Networks',credits:3},
+        ]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [
+          {code:'TE-IT-501',name:'Web Technologies',credits:3},
+          {code:'TE-IT-502',name:'Information and Cyber Security',credits:3},
+          {code:'TE-IT-503',name:'Enterprise Java',credits:3},
+          {code:'TE-IT-504',name:'Data Science and Big Data Analytics',credits:3},
+        ]},
+        { label: 'Semester 6', subjects: [
+          {code:'TE-IT-601',name:'Machine Learning',credits:3},
+          {code:'TE-IT-602',name:'Cloud Computing',credits:3},
+          {code:'TE-IT-603',name:'Wireless Networks',credits:3},
+        ]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [
+          {code:'BE-IT-701',name:'Blockchain Technology',credits:3},
+          {code:'BE-IT-702',name:'Artificial Intelligence',credits:3},
+          {code:'BE-IT-703',name:'DevOps',credits:3},
+        ]},
+        { label: 'Semester 8', subjects: [
+          {code:'BE-IT-801',name:'Deep Learning',credits:3},
+          {code:'BE-IT-802',name:'Internet of Things',credits:3},
+        ]}
+      ]}
+    }
+  },
+  ME: {
+    name: 'Mechanical Engineering', short: 'Mechanical',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [{code:'SE-ME-301',name:'Engineering Mathematics III',credits:3},{code:'SE-ME-302',name:'Strength of Materials',credits:4},{code:'SE-ME-303',name:'Thermodynamics',credits:3},{code:'SE-ME-304',name:'Manufacturing Processes I',credits:3}]},
+        { label: 'Semester 4', subjects: [{code:'SE-ME-401',name:'Theory of Machines',credits:4},{code:'SE-ME-402',name:'Fluid Mechanics',credits:3},{code:'SE-ME-403',name:'Material Technology',credits:3},{code:'SE-ME-404',name:'Manufacturing Processes II',credits:3}]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [{code:'TE-ME-501',name:'Machine Design I',credits:4},{code:'TE-ME-502',name:'Heat Transfer',credits:3},{code:'TE-ME-503',name:'Metrology and Quality Control',credits:3},{code:'TE-ME-504',name:'Industrial Engineering',credits:3}]},
+        { label: 'Semester 6', subjects: [{code:'TE-ME-601',name:'Machine Design II',credits:4},{code:'TE-ME-602',name:'Refrigeration and Air Conditioning',credits:3},{code:'TE-ME-603',name:'Computer Aided Manufacturing',credits:3}]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [{code:'BE-ME-701',name:'Dynamics of Machinery',credits:3},{code:'BE-ME-702',name:'Automobile Engineering',credits:3},{code:'BE-ME-703',name:'Finite Element Analysis',credits:3}]},
+        { label: 'Semester 8', subjects: [{code:'BE-ME-801',name:'Robotics',credits:3},{code:'BE-ME-802',name:'Power Plant Engineering',credits:3}]}
+      ]}
+    }
+  },
+  CE: {
+    name: 'Civil Engineering', short: 'Civil',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [{code:'SE-CE-301',name:'Surveying',credits:4},{code:'SE-CE-302',name:'Fluid Mechanics I',credits:3},{code:'SE-CE-303',name:'Structural Analysis I',credits:3},{code:'SE-CE-304',name:'Engineering Geology',credits:3}]},
+        { label: 'Semester 4', subjects: [{code:'SE-CE-401',name:'Design of Structures I',credits:3},{code:'SE-CE-402',name:'Geotechnical Engineering I',credits:3},{code:'SE-CE-403',name:'Transportation Engineering I',credits:3}]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [{code:'TE-CE-501',name:'Structural Analysis II',credits:3},{code:'TE-CE-502',name:'Water Supply Engineering',credits:3},{code:'TE-CE-503',name:'Advanced Surveying',credits:3}]},
+        { label: 'Semester 6', subjects: [{code:'TE-CE-601',name:'Design of Structures II',credits:4},{code:'TE-CE-602',name:'Environmental Engineering',credits:3},{code:'TE-CE-603',name:'Construction Management',credits:3}]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [{code:'BE-CE-701',name:'Advanced Concrete Technology',credits:3},{code:'BE-CE-702',name:'Remote Sensing and GIS',credits:3}]},
+        { label: 'Semester 8', subjects: [{code:'BE-CE-801',name:'Bridge Engineering',credits:3},{code:'BE-CE-802',name:'Disaster Management',credits:3}]}
+      ]}
+    }
+  },
+  EE: {
+    name: 'Electrical Engineering', short: 'Electrical',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [{code:'SE-EE-301',name:'Circuit Theory',credits:4},{code:'SE-EE-302',name:'Electrical Machines I',credits:3},{code:'SE-EE-303',name:'Electronic Devices and Circuits',credits:3}]},
+        { label: 'Semester 4', subjects: [{code:'SE-EE-401',name:'Electrical Machines II',credits:3},{code:'SE-EE-402',name:'Power Systems I',credits:3},{code:'SE-EE-403',name:'Control Systems',credits:3}]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [{code:'TE-EE-501',name:'Power Electronics',credits:3},{code:'TE-EE-502',name:'Power Systems II',credits:3},{code:'TE-EE-503',name:'Electric Drives',credits:3}]},
+        { label: 'Semester 6', subjects: [{code:'TE-EE-601',name:'High Voltage Engineering',credits:3},{code:'TE-EE-602',name:'Utilization of Electrical Energy',credits:3},{code:'TE-EE-603',name:'Switchgear and Protection',credits:3}]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [{code:'BE-EE-701',name:'Renewable Energy Systems',credits:3},{code:'BE-EE-702',name:'Smart Grid Technology',credits:3}]},
+        { label: 'Semester 8', subjects: [{code:'BE-EE-801',name:'FACTS Devices',credits:3},{code:'BE-EE-802',name:'Flexible AC Transmission',credits:3}]}
+      ]}
+    }
+  },
+  ETC: {
+    name: 'Electronics and Telecommunication Engineering', short: 'E and TC',
+    years: {
+      SE: { label: 'Second Year (SE)', semesters: [
+        { label: 'Semester 3', subjects: [{code:'SE-EC-301',name:'Electronic Circuits I',credits:3},{code:'SE-EC-302',name:'Digital Electronics',credits:3},{code:'SE-EC-303',name:'Signals and Systems',credits:3}]},
+        { label: 'Semester 4', subjects: [{code:'SE-EC-401',name:'Electronic Circuits II',credits:3},{code:'SE-EC-402',name:'Microcontrollers',credits:3},{code:'SE-EC-403',name:'Communication Engineering I',credits:3}]}
+      ]},
+      TE: { label: 'Third Year (TE)', semesters: [
+        { label: 'Semester 5', subjects: [{code:'TE-EC-501',name:'Digital Communication',credits:3},{code:'TE-EC-502',name:'VLSI Design',credits:3},{code:'TE-EC-503',name:'Digital Signal Processing',credits:3}]},
+        { label: 'Semester 6', subjects: [{code:'TE-EC-601',name:'Wireless Communication',credits:3},{code:'TE-EC-602',name:'Embedded Systems',credits:3},{code:'TE-EC-603',name:'Satellite Communication',credits:3}]}
+      ]},
+      BE: { label: 'Final Year (BE)', semesters: [
+        { label: 'Semester 7', subjects: [{code:'BE-EC-701',name:'Optical Fiber Communication',credits:3},{code:'BE-EC-702',name:'Image Processing',credits:3}]},
+        { label: 'Semester 8', subjects: [{code:'BE-EC-801',name:'Antenna and Wave Propagation',credits:3},{code:'BE-EC-802',name:'Internet of Things',credits:3}]}
+      ]}
+    }
+  }
+};
+
+// Flat search index
+const searchIndex = [];
+
+// FE subjects
+const feSubjects = [
+  {code:'FEC101',name:'Engineering Mathematics I',branch:'First Year',sem:'Sem 1',credits:3},
+  {code:'FEC102',name:'Engineering Physics',branch:'First Year',sem:'Sem 1',credits:3},
+  {code:'FEC103',name:'Engineering Chemistry',branch:'First Year',sem:'Sem 1',credits:3},
+  {code:'FEC104',name:'Basic Electronics Engineering',branch:'First Year',sem:'Sem 1',credits:3},
+  {code:'FEC105',name:'Basic Electrical Engineering',branch:'First Year',sem:'Sem 1',credits:3},
+  {code:'FEC106',name:'Engineering Mechanics',branch:'First Year',sem:'Sem 1',credits:4},
+  {code:'FEC201',name:'Engineering Mathematics II',branch:'First Year',sem:'Sem 2',credits:3},
+  {code:'FEC202',name:'Engineering Graphics',branch:'First Year',sem:'Sem 2',credits:3},
+  {code:'FEC203',name:'Programming and Problem Solving',branch:'First Year',sem:'Sem 2',credits:3},
+  {code:'FEC204',name:'Communication Skills',branch:'First Year',sem:'Sem 2',credits:2},
+  {code:'FEC205',name:'Workshop Practice',branch:'First Year',sem:'Sem 2',credits:2},
+];
+
+feSubjects.forEach(s => searchIndex.push(s));
+
+Object.keys(branchData).forEach(key => {
+  const branch = branchData[key];
+  Object.keys(branch.years).forEach(yr => {
+    branch.years[yr].semesters.forEach(sem => {
+      sem.subjects.forEach(sub => {
+        searchIndex.push({ code: sub.code, name: sub.name, branch: branch.name, sem: sem.label, credits: sub.credits });
+      });
+    });
+  });
+});
+
+// ========== SEARCH ==========
+let searchTimeout;
+let dropdownVisible = false;
+
+function onHeaderSearch(val) {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => {
+    renderDropdown(val.trim());
+  }, 120);
+}
+
+function renderDropdown(query) {
+  const dd = document.getElementById('searchDropdown');
+  if (!query) { dd.innerHTML = ''; dd.classList.remove('open'); return; }
+
+  const q = query.toLowerCase();
+  const results = searchIndex.filter(s =>
+    s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q) || s.branch.toLowerCase().includes(q)
+  ).slice(0, 8);
+
+  if (results.length === 0) {
+    dd.innerHTML = '<div class="search-no-results">No subjects found for "' + query + '"</div>';
+  } else {
+    dd.innerHTML = results.map(r => `
+      <div class="search-result-item" onmousedown="selectSearchResult(event, '${r.code}')">
+        <span class="search-result-code">${r.code}</span>
+        <div>
+          <div class="search-result-name">${r.name}</div>
+          <div class="search-result-meta">${r.branch} - ${r.sem}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  dd.classList.add('open');
+}
+
+function selectSearchResult(e, code) {
+  e.preventDefault();
+  const subject = searchIndex.find(s => s.code === code);
+  if (subject) {
+    document.getElementById('headerSearchInput').value = '';
+    document.getElementById('searchDropdown').classList.remove('open');
+    navigate('subject', subject);
+  }
+}
+
+function showDropdown() {
+  dropdownVisible = true;
+  const val = document.getElementById('headerSearchInput').value.trim();
+  if (val) renderDropdown(val);
+}
+
+function hideDropdown() {
+  setTimeout(() => {
+    document.getElementById('searchDropdown').classList.remove('open');
+    dropdownVisible = false;
+  }, 200);
+}
+
+// ========== DARK MODE ==========
+const moonSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const sunSVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+
+let isDark = false;
+
+function toggleTheme() {
+  isDark = !isDark;
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : '');
+  document.getElementById('themeBtn').innerHTML = isDark ? sunSVG : moonSVG;
+}
+
+// ========== NAVIGATION ==========
+function navigate(page, data) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link[data-page]').forEach(l => l.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('[data-page="' + page + '"]').forEach(l => l.classList.add('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (page === 'subject' && data) loadSubjectPage(data);
+}
+
+function showYearBranch(year) {
+  navigate('branches');
+  setTimeout(() => { currentYear = year; showBranchList(); }, 100);
+}
+
+// ========== FE SEMESTERS ==========
+function switchSem(btn, semId) {
+  const parent = btn.closest('.page') || document;
+  parent.querySelectorAll('.sem-tab').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.sem-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(semId).classList.add('active');
+}
+
+// ========== BRANCH LOGIC ==========
+let currentBranch = null;
+let currentYear = null;
+
+function showBranchList() {}
+
+function selectBranch(key) {
+  currentBranch = key;
+  const branch = branchData[key];
+  if (!branch) return;
+
+  document.getElementById('branch-selector').style.display = 'none';
+  document.getElementById('branch-subjects').style.display = 'block';
+  document.getElementById('branch-crumb-name').textContent = branch.short;
+  document.getElementById('branch-subject-title').textContent = branch.name;
+  document.getElementById('branch-syllabus-label').textContent = 'SPPU ' + branch.name + ' Complete Syllabus - 2019 Pattern';
+
+  const defaultYear = currentYear || 'SE';
+  currentYear = null;
+
+  buildBranchYearTabs(key, branch, defaultYear);
+}
+
+function buildBranchYearTabs(key, branch, defaultYear) {
+  const tabsEl = document.getElementById('branch-year-tabs');
+  const contentsEl = document.getElementById('branch-year-contents');
+  tabsEl.innerHTML = '';
+  contentsEl.innerHTML = '';
+
+  ['SE','TE','BE'].forEach(yr => {
+    const yrData = branch.years[yr];
+    if (!yrData) return;
+    const isActive = yr === defaultYear;
+
+    const tab = document.createElement('button');
+    tab.className = 'sem-tab' + (isActive ? ' active' : '');
+    tab.textContent = yrData.label;
+    tab.onclick = function() {
+      tabsEl.querySelectorAll('.sem-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+      contentsEl.querySelectorAll('.sem-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('branch-yr-' + yr).classList.add('active');
+    };
+    tabsEl.appendChild(tab);
+
+    const yrDiv = document.createElement('div');
+    yrDiv.className = 'sem-content' + (isActive ? ' active' : '');
+    yrDiv.id = 'branch-yr-' + yr;
+
+    yrData.semesters.forEach(sem => {
+      const hdr = document.createElement('p');
+      hdr.style.cssText = 'font-size:13px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:16px 0 8px;';
+      hdr.textContent = sem.label;
+      yrDiv.appendChild(hdr);
+
+      const list = document.createElement('div');
+      list.className = 'subject-list';
+      list.style.marginBottom = '4px';
+
+      sem.subjects.forEach(sub => {
+        const item = document.createElement('div');
+        item.className = 'subject-item';
+        item.innerHTML = `<div class="subject-item-info"><span class="subject-code">${sub.code}</span><div><div class="subject-name">${sub.name}</div><div class="subject-credits">${sub.credits} Credits</div></div></div><div class="subject-arrow"></div>`;
+        item.onclick = () => navigate('subject', { code: sub.code, name: sub.name, branch: branch.name, sem: sem.label, credits: sub.credits });
+        list.appendChild(item);
+      });
+
+      yrDiv.appendChild(list);
+    });
+
+    contentsEl.appendChild(yrDiv);
+  });
+}
+
+function resetBranchView() {
+  currentBranch = null;
+  document.getElementById('branch-selector').style.display = 'block';
+  document.getElementById('branch-subjects').style.display = 'none';
+}
+
+// ========== SUBJECT PAGE ==========
+function loadSubjectPage(data) {
+  document.getElementById('subject-title').textContent = data.name;
+  document.getElementById('subject-branch').textContent = data.branch;
+  document.getElementById('subject-sem').textContent = data.sem;
+  document.getElementById('subject-credits').textContent = data.credits;
+
+  const bc = document.getElementById('subject-breadcrumb');
+  const isFirstYear = data.branch === 'First Year';
+  bc.innerHTML = `
+    <button class="breadcrumb-link" onclick="navigate('home')">Home</button>
+    <span class="breadcrumb-sep">›</span>
+    <button class="breadcrumb-link" onclick="navigate('${isFirstYear ? 'firstyear' : 'branches'}')">${isFirstYear ? 'First Year' : 'Branches'}</button>
+    <span class="breadcrumb-sep">›</span>
+    <span>${data.branch}</span>
+    <span class="breadcrumb-sep">›</span>
+    <span>${data.name}</span>
+  `;
+
+  document.querySelectorAll('.unit-trigger').forEach(t => t.classList.remove('open'));
+  document.querySelectorAll('.unit-content').forEach(c => c.classList.remove('open'));
+}
+
+// ========== UNIT ACCORDION ==========
+function toggleUnit(btn) {
+  const content = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.unit-trigger').forEach(t => t.classList.remove('open'));
+  document.querySelectorAll('.unit-content').forEach(c => c.classList.remove('open'));
+  if (!isOpen) { btn.classList.add('open'); content.classList.add('open'); }
+}
+
+// ========== MODALS ==========
+function openContributeModal() {
+  document.getElementById('contributeModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeOnOverlay(e, id) {
+  if (e.target.classList.contains('modal-overlay')) closeModal(id);
+}
+
+function submitContribute() {
+  alert('Thank you for contributing! We will review your materials and get back to you at the email address provided.');
+  closeModal('contributeModal');
+}
+
+function openSyllabusModal(year) {
+  const titles = { FE: 'First Year (FE)', SE: 'Second Year (SE)', TE: 'Third Year (TE)', BE: 'Final Year (BE)' };
+  document.getElementById('syllabusModalTitle').textContent = 'SPPU ' + titles[year] + ' Syllabus PDFs';
+  document.getElementById('syllabusModalDesc').textContent =
+    'Official SPPU syllabus PDFs for ' + titles[year] + ' (2019 Pattern). These are released by Savitribai Phule Pune University and cover all subjects for the year.';
+
+  const branches = year === 'FE'
+    ? [{ name: 'All Branches (Common Syllabus)', note: 'Common for all engineering branches' }]
+    : [
+        { name: 'Computer Science Engineering' },
+        { name: 'Information Technology Engineering' },
+        { name: 'Mechanical Engineering' },
+        { name: 'Civil Engineering' },
+        { name: 'Electrical Engineering' },
+        { name: 'Electronics and Telecommunication Engineering' },
+      ];
+
+  document.getElementById('syllabusModalLinks').innerHTML = branches.map(b => `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);">
+      <div>
+        <div style="font-size:14px;font-weight:500;color:var(--navy);">${b.name}</div>
+        ${b.note ? '<div style="font-size:12px;color:var(--text-muted);margin-top:2px;">' + b.note + '</div>' : ''}
+      </div>
+      <a href="#" class="syllabus-dl-btn" target="_blank" style="flex-shrink:0;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download
+      </a>
+    </div>
+  `).join('');
+
+  document.getElementById('syllabusModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+// ========== MOBILE NAV ==========
+function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+</script>
+</body>
+</html>
